@@ -1,15 +1,15 @@
 import pygame as p
 import sys
-
+from game import TDGame
 
 def main():
     p.init()
-
+      
     # Window settings
-    WIDTH, HEIGHT = 1000, 700
+    WIDTH, HEIGHT = 1024, 768
     screen = p.display.set_mode((WIDTH, HEIGHT))
     p.display.set_caption("Ultimate TD")
-
+    td_game = TDGame(screen)  
     clock = p.time.Clock()
 
     # Game loop
@@ -21,9 +21,7 @@ def main():
                 running = False
 
         # Draw
-        rectangle = p.Rect(width=1000, height=350)
-        screen.blit(rectangle, 0, 0)
-        screen.fill((30, 30, 30))  # background color
+        screen.fill((200, 195, 190))  # background color
         p.display.flip()
 
         clock.tick(60)  # limit to 60 FPS
