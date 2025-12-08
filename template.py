@@ -54,6 +54,12 @@ animation_ext_data = {
     "flag": {"sprite_name": "flag-sprite", "sprite_path": "assets/tileset/", "frame_width": 18, "frame_height": 16, "scale": 2, "dir": "row"},
 }
 
+frame_data = {
+    "archer": {"move": [0, 1], "attack": [2, 3, 4, 5, 6], "die": [7, 8, 9, 10, 11, 12],},
+    "knight": {"move": [0, 1], "attack": [2, 3, 4, 5], "die": [6, 7, 8, 9, 10]},
+    "lancer": {"move": [0, 1], "attack": [2, 3, 4], "die": [5, 6, 7, 8],}
+    
+}
 
 def load_animation_frames(character_type):
     if character_type not in animation_ext_data:
