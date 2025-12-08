@@ -37,65 +37,17 @@ tileset_items_loc = {
 }
 
 default_map_layout = [
-
+    [0 for _ in range(65)] for _ in range(24)
 ]
-
-
-class SpriteHandler:
-    def __init__(self):
-        pass
-
-    def image_picker(self, image_name, path="assets/"):
-        filepath = os.path.join(path, image_name+".png")
-        try:
-            image = Image.open(filepath)
-            print(
-                f"Loaded image: {filepath} ({image.size[0]}x{image.size[1]} px)")
-            return image
-        except FileNotFoundError:
-            print(f"Error: The image file {filepath} was not found.")
-            return None
-
-    def extract_animation(self, sprite_name, sprite_path, frame_width, frame_height, scale=2, dir="col"):
-        sprite = self.image_picker(image_name=sprite_name, path=sprite_path)
-        if sprite is None:
-            print("No sprite provided for animation.")
-            return
-
-        frames = []
-        width, height = sprite.size
-        if dir == "col":
-            num_frames = height // frame_height
-            for i in range(num_frames):
-                box = (0, i * frame_height, frame_width,
-                       (i + 1) * frame_height)
-                frame = sprite.crop(box)
-                if scale != 1:
-                    frame = frame.resize(
-                        (frame_width * scale, frame_height * scale), Image.NEAREST)
-                frames.append(frame)
-
-        else:
-            num_frames = width // frame_width
-            for i in range(num_frames):
-                box = (i * frame_width, 0, (i + 1) * frame_width, frame_height)
-                frame = sprite.crop(box)
-                if scale != 1:
-                    frame = frame.resize(
-                        (frame_width * scale, frame_height * scale), Image.NEAREST)
-                frames.append(frame)
-
-        return frames
-
 
 class TileMap:
     def __init__(self, screen):
         self.scr = screen
         self.scale = 2
-        self.height = 24
-        self.width = 32
-        self.tilesize = 16
-        self.sp_handler = SpriteHandler()
+        self.height = 25
+        self.width = 36
+        self.tilesize = 16 * self.scale
+        self.map_data = default_map_layout
 
     def item_picker(self, item_name):
         filepath = f"assets/tileset/items/{item_name}.png"
@@ -141,27 +93,18 @@ class TileMap:
 
         except FileNotFoundError:
             print("Error: The image file was not found.")
-
-    def generate_map(self):
-        # Example default map layout using tile indices
-        pass
-
-    def play_flag_animation(self):
-        frames = self.sp_handler.extract_animation(
-            sprite_name="flag-sprite", sprite_path="assets/", frame_width=28, frame_height=53, scale=2, dir="row")
-
-        for frame in frames:
-            pass
-
-    def play_bonfire_animation(self):
-        frames = self.sp_handler.extract_animation(
-            sprite_name="bon_fire_sprite", sprite_path="assets/", frame_width=18, frame_height=16, scale=2, dir="col")
-
-        for frame in frames:
-            pass
-
+    
     def builder_view(self):
         pass
+    
+    def draw(self):
+        for row in range(self.height):
+            for col in range(self.width):
+                tile_x = col * self.tilesize
+                tile_y = row * self.tilesize
+                p.draw.rect(self.scr, (150, 150, 150),
+                            (tile_x, tile_y, self.tilesize, self.tilesize), 1)
+
 
 
 class TDGame():
@@ -169,8 +112,7 @@ class TDGame():
         print("Game initialized")
         self.screen = screen
         self.tileset = TileMap(screen)
-        self.tileset.generate_map()
+        
 
-    def play_animations(self):
-        self.tileset.play_flag_animation()
-        self.tileset.play_bonfire_animation()
+    def draw(self):
+        self.tileset.draw()
